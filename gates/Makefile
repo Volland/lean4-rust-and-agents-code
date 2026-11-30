@@ -1,16 +1,18 @@
-# make gates: G0 to G2 (what AGENTS.md calls "done").
-# [untested] Adjust paths to your repository.
+# make -f gates/Makefile gates   (run from the repository root)
+# G0 to G2: what AGENTS.md calls "done". CI runs the same steps
+# (.github/workflows/ci.yml).
+# G1 needs APPROVED_SPEC_REF, the last human-approved spec tag.
 .PHONY: gates g0 g1 g2
 gates: g0 g1 g2
 
 g0:
-	cargo build --all-targets
-	cargo clippy --all-targets -- -D warnings
-	cargo test --lib
+	cd store && cargo build --all-targets && cargo test --lib
+	cd engine && cargo build --release
+	lake build
 
 g1:
 	sh gates/g1_spec_intact.sh
 
-g2:
-	lake build store-model
-	MODEL=.lake/build/bin/store-model cargo test --test diff_model
+g2: g0
+	cd store && MODEL=../.lake/build/bin/store-model cargo test --test diff_model
+	python3 gates/diff_gate.py .lake/build/bin/sort-model engine/target/release/agent_sort

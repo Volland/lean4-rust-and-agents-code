@@ -1,0 +1,51 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  rust-and-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install elan (Lean toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: G0 build and unit tests
+        run: |
+          (cd store && cargo test --lib)
+          (cd engine && cargo build --release)
+          lake build
+
+      - name: G1 spec intact (lint, golden statements, axioms)
+        run: |
+          python3 gates/lint_agent_lean.py Impl Proofs
+          lake build Audit.Golden
+          lake env lean Audit/Axioms.lean > axioms.txt
+          python3 gates/axiom_allowlist.py axioms.txt Audit/Axioms.lean
+
+      - name: G2 Rust store vs Lean model (proptest)
+        run: cd store && MODEL=../.lake/build/bin/store-model cargo test --test diff_model
+
+      - name: G2 planted off-by-one must be caught
+        run: |
+          cd store
+          if MODEL=../.lake/build/bin/store-model ENGINE_BUGGY=1 cargo test --test diff_model; then
+            echo "the gate missed the planted bug"; exit 1
+          fi
+
+      - name: G2 the agent's tidy sort must be caught
+        run: |
+          if python3 gates/diff_gate.py .lake/build/bin/sort-model engine/target/release/agent_sort; then
+            echo "the gate missed the tidy sort"; exit 1
+          fi
+
+      - name: Chapter 9 FFI (Rust called from C)
+        run: |
+          cd ffi && cargo build
+          cc c/main.c target/debug/libstore_ffi.a -lpthread -ldl -lm -o main
+          test "$(./main)" = "af63dc4c8601ec8c"

@@ -1,0 +1,24 @@
+# The Lean side of the companion code (Chapters 2-8, Appendix D).
+# Spec/   human-owned: vocabulary, reference models, contracts
+# Impl/   agent-owned Lean mirrors of Rust code (empty for now)
+# Proofs/ agent-owned proofs
+# Audit/  human-owned: golden statements and axiom checks
+name = "spec-layer"
+defaultTargets = ["Spec", "Proofs", "store-model", "sort-model"]
+
+[[lean_lib]]
+name = "Spec"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_exe]]
+name = "store-model"
+root = "Spec.StoreMain"
+
+[[lean_exe]]
+name = "sort-model"
+root = "Spec.SortMain"
