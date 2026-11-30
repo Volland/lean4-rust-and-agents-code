@@ -1,9 +1,10 @@
 # make -f gates/Makefile gates   (run from the repository root)
 # G0 to G2: what AGENTS.md calls "done". CI runs the same steps
 # (.github/workflows/ci.yml).
-# G1 needs APPROVED_SPEC_REF, the last human-approved spec tag.
-.PHONY: gates g0 g1 g2
-gates: g0 g1 g2
+# G1 needs APPROVED_SPEC_REF, the last human-approved spec tag
+# (CI uses the tag spec-approved). G5 replays the proofs.
+.PHONY: gates g0 g1 g2 g5
+gates: g0 g1 g2 g5
 
 g0:
 	cd store && cargo build --all-targets && cargo test --lib
@@ -12,6 +13,9 @@ g0:
 
 g1:
 	sh gates/g1_spec_intact.sh
+
+g5: g1
+	sh gates/g5_replay.sh
 
 g2: g0
 	cd store && MODEL=../.lake/build/bin/store-model cargo test --test diff_model

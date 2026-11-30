@@ -130,3 +130,41 @@ mod tests {
         }
     }
 }
+
+/// Chapter 12: bounded model checking with Kani (`cargo kani`).
+/// Every capacity from 1 to 4 and every pair of values.
+#[cfg(kani)]
+mod kani_proofs {
+    use super::*;
+
+    #[kani::proof]
+    #[kani::unwind(6)]
+    fn ring_is_fifo_up_to_cap_4() {
+        let cap: usize = kani::any();
+        kani::assume(cap >= 1 && cap <= 4);
+        let mut r = Ring::new(cap);
+        let (a, b): (u64, u64) = (kani::any(), kani::any());
+        let pushed = r.push(a) as usize + r.push(b) as usize;
+        if pushed == 2 {
+            assert_eq!(r.pop(), Some(a));
+            assert_eq!(r.pop(), Some(b));
+        }
+    }
+
+    /// The same property for the agent's bit-mask pop.
+    /// Expected to FAIL (at capacity 3): `cargo kani --harness
+    /// masked_ring_is_fifo_up_to_cap_4` prints the trace.
+    #[kani::proof]
+    #[kani::unwind(6)]
+    fn masked_ring_is_fifo_up_to_cap_4() {
+        let cap: usize = kani::any();
+        kani::assume(cap >= 1 && cap <= 4);
+        let mut r = Ring::new(cap);
+        let (a, b): (u64, u64) = (kani::any(), kani::any());
+        let pushed = r.push(a) as usize + r.push(b) as usize;
+        if pushed == 2 {
+            assert_eq!(r.pop_masked(), Some(a));
+            assert_eq!(r.pop_masked(), Some(b));
+        }
+    }
+}

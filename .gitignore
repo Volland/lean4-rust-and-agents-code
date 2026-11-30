@@ -4,3 +4,5 @@ target/
 .lake/
 axioms.txt
 ffi/main
+nanoda.log
+proofs.export

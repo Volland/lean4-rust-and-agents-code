@@ -17,7 +17,9 @@ Read this before you rely on anything here.
 - The Rust code is tested. `cargo test` passes.
 - The Lean side builds on Lean 4.36.0 (`lake build`). The Lean model `store-model` passes the Chapter 11 differential test against the Rust engine and catches the planted off-by-one. `sort-model` catches the agent's tidy sort at `[4, 4]`. CI runs all of this on every push (`.github/workflows/ci.yml`).
 - `isort_correct` is proved against `SortSpec` and depends only on `propext` and `Quot.sound`. The golden statements in `Audit/` build.
-- `gates/g1_spec_intact.sh` needs `APPROVED_SPEC_REF` (the last human-approved spec tag), so CI runs its steps without the `git diff`.
+- CI runs G1 (`gates/g1_spec_intact.sh`) in full against the tag `spec-approved`, the last human-approved state of `Spec/`, `gates/` and `Audit/`. A pull request that changes those directories fails G1 until a human reviews it and moves the tag.
+- CI runs G5 (`gates/g5_replay.sh`). Two checkers that ship with the Lean 4.36.0 toolchain re-check every declaration under `Proofs` in fresh processes: `leanchecker` (Lean's own kernel) and `nanoda_bin` (an independent kernel written in Rust). Then the lint, golden-statement and axiom checks run again.
+- `store/src/ring.rs` has two Kani harnesses (Chapter 12). CI runs them on Linux: the harness for `pop` must verify, and the harness for the bit-mask `pop_masked` must fail.
 - The chapter-by-chapter Lean listings, including the Chapter 8 golden-statement attack, are in <https://github.com/Volland/lean4-rust-and-agents-examples>.
 
 ## Layout
@@ -32,8 +34,9 @@ Read this before you rely on anything here.
 | `store/tests/diff_model.rs` | 11 | A `proptest` harness that drives the Rust engine and a reference model with the same commands and compares the output |
 | `store/tests/model_store.py` | 11 | The Python stand-in used before the Lean model existed; still the default `MODEL` so `cargo test` runs without Lean |
 | `engine/` | 7, 10 | `agent_sort`, a "tidy" sort an agent might write. It stays sorted but silently drops duplicates, so it is not a permutation of its input. The gates exist to catch this |
+| `slice/` | 6 | A write buffer sliced into a pure `step(state, cmd) -> effects` core and a mutex-and-I/O shell; the Lean model and its two laws are `Examples/Ch06Slice.lean` in the examples repo |
 | `ffi/` | 9 | A pure Rust function with a C ABI (FNV-1a hash) and `c/main.c`, a C caller that stands in for Lean's generated code |
-| `gates/` | 7, 8 | The gate scripts: `diff_gate.py` (differential gate with shrinking), `g1_spec_intact.sh` (the G1 gate), `axiom_allowlist.py` (fails on any axiom outside `propext`, `Classical.choice`, `Quot.sound`, and fails closed when a key theorem has no report), `lint_agent_lean.py` (rejects `instance`, `notation`, macros, `implemented_by` and similar in agent-owned Lean), `model.py` (sort oracle), `pr-template.md` (the proof-carrying PR summary) and a `Makefile` |
+| `gates/` | 7, 8 | The gate scripts: `diff_gate.py` (differential gate with shrinking), `g1_spec_intact.sh` (the G1 gate), `g5_replay.sh` (the G5 replay gate, with `nanoda.json`), `axiom_allowlist.py` (fails on any axiom outside `propext`, `Classical.choice`, `Quot.sound`, and fails closed when a key theorem has no report), `lint_agent_lean.py` (rejects `instance`, `notation`, macros, `implemented_by` and similar in agent-owned Lean), `model.py` (sort oracle), `pr-template.md` (the proof-carrying PR summary) and a `Makefile` |
 
 ## Run it
 
