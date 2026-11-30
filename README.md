@@ -83,4 +83,4 @@ The book is in progress on Leanpub: <https://leanpub.com/lean4rustandagents>. Th
 
 ## Licence
 
-No licence has been chosen yet. Until one is added, all rights are reserved.
+MIT. See `LICENSE`. The code is MIT-licensed; the book's text is not.
