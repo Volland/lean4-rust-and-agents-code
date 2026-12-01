@@ -1,0 +1,14 @@
+# Human-owned paths. G1 fails if any differ from APPROVED_SPEC_REF.
+# Changing this list is itself a Class D change (it lives in gates/).
+Spec/
+Audit/
+gates/
+.github/
+lakefile.toml
+lake-manifest.json
+lean-toolchain
+verified/RustSpec/
+verified/RustAudit/
+verified/lakefile.toml
+verified/lake-manifest.json
+verified/lean-toolchain

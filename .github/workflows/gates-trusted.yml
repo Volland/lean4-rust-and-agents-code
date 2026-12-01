@@ -1,0 +1,46 @@
+name: gates-trusted
+# The authoritative gate run for pull requests. With pull_request_target,
+# GitHub uses THIS file from the base branch, so a PR cannot edit the
+# workflow that judges it. The gate scripts come from the approved tag
+# (gates/run_trusted.sh); only the candidate's code is taken from the PR.
+#
+# Safety: pull_request_target runs with the base repository's context.
+# Building the PR runs its build scripts and Lean elaborators, so this
+# workflow gets a read-only token and no secrets. Do not add secrets here.
+# Not yet run on GitHub at the time of writing.
+on:
+  pull_request_target:
+
+permissions:
+  contents: read
+
+env:
+  APPROVED_SPEC_REF: spec-approved
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the PR head (the candidate), with history and tags
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the trusted runner from the approved tag
+        run: |
+          git show "$APPROVED_SPEC_REF:gates/run_trusted.sh" > "$RUNNER_TEMP/run_trusted.sh"
+      - name: G0
+        run: (cd engine && cargo build --release) && lake build
+      - name: G1 (from the approved tag)
+        run: sh "$RUNNER_TEMP/run_trusted.sh" g1_spec_intact.sh
+      - name: G3 (from the approved tag)
+        run: sh "$RUNNER_TEMP/run_trusted.sh" g3_sort.sh .lake/build/bin/sort-model
+      - name: G5 (from the approved tag)
+        run: sh "$RUNNER_TEMP/run_trusted.sh" g5_replay.sh

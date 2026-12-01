@@ -1,6 +1,15 @@
 name: ci
 on: [push, pull_request]
 
+# The gate scripts run from the approved revision (gates/run_trusted.sh
+# exports gates/ from APPROVED_SPEC_REF), never from the branch under
+# test. This workflow file itself lives in the branch, so on pull
+# requests the authoritative run is gates-trusted.yml, which GitHub takes
+# from the base branch (pull_request_target). Protect .github/ with
+# CODEOWNERS and require that workflow's check in branch protection.
+env:
+  APPROVED_SPEC_REF: spec-approved
+
 jobs:
   rust-and-lean:
     runs-on: ubuntu-latest
@@ -22,11 +31,11 @@ jobs:
           (cd slice && cargo build)
           lake build
 
-      - name: G1 spec intact (diff vs approved spec, lint, golden statements, axioms)
-        run: APPROVED_SPEC_REF=spec-approved sh gates/g1_spec_intact.sh
+      - name: G1 spec intact (diff vs approved, lint, golden, environment audit, axioms)
+        run: sh gates/run_trusted.sh g1_spec_intact.sh
 
       - name: G5 replay (leanchecker and nanoda re-check the proofs)
-        run: sh gates/g5_replay.sh
+        run: sh gates/run_trusted.sh g5_replay.sh
 
       - name: G2 Rust store vs Lean model (proptest)
         run: cd store && MODEL=../.lake/build/bin/store-model cargo test --test diff_model
@@ -45,13 +54,18 @@ jobs:
           fi
 
       - name: G3 sort certificate accepts an honest sort
-        run: sh gates/g3_sort.sh .lake/build/bin/sort-model
+        run: sh gates/run_trusted.sh g3_sort.sh .lake/build/bin/sort-model
 
       - name: G3 sort certificate must reject the tidy sort
         run: |
-          if sh gates/g3_sort.sh engine/target/release/agent_sort; then
+          if sh gates/run_trusted.sh g3_sort.sh engine/target/release/agent_sort; then
             echo "the checker accepted the tidy sort"; exit 1
           fi
+
+      - name: G4 freshness (hash-only; the g4 job regenerates)
+        run: bash gates/run_trusted.sh g4_fresh.sh --hash-only || true
+        # Informational here: --hash-only can never pass G4 on its own,
+        # and without Mathlib cached it cannot build verified/. See job g4.
 
       - name: Chapter 9 FFI (Rust called from C)
         run: |
@@ -63,6 +77,65 @@ jobs:
         run: |
           cd ffi/lean && lake build
           test "$(./.lake/build/bin/fnv-ffi)" = "af63dc4c8601ec8c"
+
+  g4:
+    # Rebuilds the pinned Charon and Aeneas, regenerates the translation of
+    # store/src/{lib,ring}.rs, and requires it to equal the committed one;
+    # then builds and audits the proofs in verified/. Not yet run on GitHub
+    # at the time of writing (see the book's About this edition).
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Read pinned tool commits
+        id: pins
+        run: |
+          echo "charon=$(jq -r .charon.commit verified/translation.lock.json)" >> "$GITHUB_OUTPUT"
+          echo "aeneas=$(jq -r .aeneas.commit verified/translation.lock.json)" >> "$GITHUB_OUTPUT"
+          echo "nightly=$(jq -r .charon.rust_toolchain verified/translation.lock.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: tools
+        with:
+          path: ~/aeneas-tools
+          key: aeneas-tools-${{ steps.pins.outputs.charon }}-${{ steps.pins.outputs.aeneas }}
+      - name: Build Charon and Aeneas at the pinned commits
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/aeneas-tools && cd ~/aeneas-tools
+          git clone https://github.com/AeneasVerif/charon.git
+          git clone https://github.com/AeneasVerif/aeneas.git
+          git -C charon checkout ${{ steps.pins.outputs.charon }}
+          git -C aeneas checkout ${{ steps.pins.outputs.aeneas }}
+          rustup toolchain install ${{ steps.pins.outputs.nightly }} --profile minimal \
+            -c rustc-dev,llvm-tools,rust-src,rustfmt
+          (cd charon && make build-charon-rust)
+          sudo apt-get update && sudo apt-get install -y opam
+          opam init -y --disable-sandboxing --bare
+          opam switch create aeneas-5.3 --packages ocaml-base-compiler.5.3.0 -y
+          ln -sfn ../charon aeneas/charon
+          opam install --switch=aeneas-5.3 -y --deps-only \
+            ./aeneas/src/aeneas.opam ./charon/charon.opam ./charon/name_matcher_parser.opam
+          eval $(opam env --switch=aeneas-5.3 --set-switch)
+          (cd charon && dune build) && (cd aeneas/src && dune build)
+      - name: Mathlib cache for verified/
+        run: cd verified && lake exe cache get
+      - name: G4 regenerate, compare, prove, audit, replay
+        run: |
+          export CHARON=$HOME/aeneas-tools/charon/bin/charon
+          export AENEAS=$HOME/aeneas-tools/aeneas/src/_build/default/main.exe
+          bash gates/run_trusted.sh g4_fresh.sh --regen
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g4-record
+          path: g4-record.json
 
   kani:
     runs-on: ubuntu-latest
