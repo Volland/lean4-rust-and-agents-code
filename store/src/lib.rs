@@ -195,6 +195,90 @@ mod cert_tests {
     }
 }
 
+/// Chapter 10: the obligation `check_scan_cert` does not check.
+/// The local certificate proves the slice is exact *for the index*.
+/// It is exact *for the store* only if the index is sorted and holds
+/// the same triples as the store snapshot. This checks both, in O(n),
+/// once per snapshot (not per query).
+///
+/// The multiset comparison uses an order-independent digest, so it is
+/// probabilistic: it catches lost, duplicated or altered triples from a
+/// bug (a missed insert, a bad merge), with collision probability about
+/// 2^-64 per comparison. It is not a defence against an adversary who
+/// can choose triples to collide; use a keyed hash or a full sort-and-
+/// compare for that.
+pub fn check_index_snapshot(store: &[Triple], idx: &[Triple]) -> bool {
+    idx.windows(2).all(|w| w[0].s <= w[1].s)
+        && SnapshotDigest::of(store) == SnapshotDigest::of(idx)
+}
+
+/// Order-independent digest of a multiset of triples. Maintained
+/// incrementally on `add` (O(1)), recomputed for an index (O(n)).
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct SnapshotDigest {
+    count: u64,
+    sum: u64,
+    sum_sq: u64,
+}
+
+impl SnapshotDigest {
+    fn mix(t: &Triple) -> u64 {
+        // splitmix64 over the three fields
+        let mut z = t.s ^ t.p.rotate_left(21) ^ t.o.rotate_left(42);
+        z = z.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        z ^ (z >> 31)
+    }
+    pub fn add(&mut self, t: &Triple) {
+        let h = Self::mix(t);
+        self.count += 1;
+        self.sum = self.sum.wrapping_add(h);
+        self.sum_sq = self.sum_sq.wrapping_add(h.wrapping_mul(h | 1));
+    }
+    pub fn of(ts: &[Triple]) -> Self {
+        let mut d = Self::default();
+        ts.iter().for_each(|t| d.add(t));
+        d
+    }
+}
+
+#[cfg(test)]
+mod snapshot_tests {
+    use super::*;
+
+    fn t(s: u64, o: u64) -> Triple {
+        Triple { s, p: 0, o }
+    }
+
+    #[test]
+    fn sorted_but_incomplete_index_fools_the_local_check() {
+        let store = vec![t(1, 0), t(3, 0), t(3, 1), t(5, 0), t(8, 0)];
+        // Sorted, but one triple with subject 3 was lost.
+        let idx = vec![t(1, 0), t(3, 0), t(5, 0), t(8, 0)];
+        let cert = scan_sorted(&idx, 3, 5);
+        assert!(check_scan_cert(&idx, 3, 5, cert)); // accepted
+        let answer = &idx[cert.0..cert.1];
+        let truth = range_scan(3, 5, &store).unwrap();
+        assert_eq!((answer.len(), truth.len()), (2, 3)); // wrong
+        // The snapshot check is what catches it.
+        assert!(!check_index_snapshot(&store, &idx));
+    }
+
+    #[test]
+    fn honest_index_passes_the_snapshot_check() {
+        let store = vec![t(5, 0), t(1, 0), t(3, 1), t(8, 0), t(3, 0)];
+        let mut idx = store.clone();
+        idx.sort_by_key(|t| t.s);
+        assert!(check_index_snapshot(&store, &idx));
+        // Unsorted, or an altered triple, is rejected.
+        assert!(!check_index_snapshot(&store, &store));
+        let mut bad = idx.clone();
+        bad[0].o = 9;
+        assert!(!check_index_snapshot(&store, &bad));
+    }
+}
+
 /// Chapter 1: the midpoint of a binary search, written so it
 /// cannot overflow and always makes progress.
 pub fn mid(lo: usize, hi: usize) -> usize {
@@ -275,6 +359,12 @@ impl Engine {
         if self.dirty {
             self.index = self.log.clone();
             self.index.sort_by_key(|t| t.s);
+            // The certificate is exact for the index; this makes the
+            // index stand for the log (Chapter 10). O(n), once per
+            // snapshot, amortized over every scan of that snapshot.
+            if !check_index_snapshot(&self.log, &self.index) {
+                return "error: index integrity".into();
+            }
             self.dirty = false;
         }
         let (a, b) = if self.buggy {
