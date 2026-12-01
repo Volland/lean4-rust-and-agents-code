@@ -4,7 +4,7 @@
 # Proofs/ agent-owned proofs
 # Audit/  human-owned: golden statements and axiom checks
 name = "spec-layer"
-defaultTargets = ["Spec", "Proofs", "store-model", "sort-model"]
+defaultTargets = ["Spec", "Proofs", "store-model", "sort-model", "check-sort"]
 
 [[lean_lib]]
 name = "Spec"
@@ -22,3 +22,7 @@ root = "Spec.StoreMain"
 [[lean_exe]]
 name = "sort-model"
 root = "Spec.SortMain"
+
+[[lean_exe]]
+name = "check-sort"
+root = "Spec.CheckSortMain"

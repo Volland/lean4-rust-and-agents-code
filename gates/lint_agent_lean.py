@@ -5,7 +5,8 @@ Usage: lint_agent_lean.py DIR [DIR ...]      (e.g. Impl Proofs)
 
 Flags declarations that change what symbols or text mean, or that run
 code at build time: instances, notation, macros, syntax, elaborators,
-initialize blocks, and attributes that swap implementations or mark
+initialize blocks, build-time commands (#eval, run_cmd, run_elab,
+run_meta, #exit), and attributes that swap implementations or mark
 instances. Specs and golden statements must be read with Lean's meaning,
 not one an agent introduced (Chapters 5, 8 and 13).
 
@@ -21,7 +22,7 @@ FORBIDDEN = re.compile(
     r"(?:(?:private|protected|scoped|local|noncomputable)\s+)*"
     r"(instance|notation|infix|infixl|infixr|prefix|postfix|macro|"
     r"macro_rules|syntax|elab|elab_rules|initialize|builtin_initialize|"
-    r"axiom|attribute\s*\[)"
+    r"axiom|attribute\s*\[|#eval|#exit|run_cmd|run_elab|run_meta)"
 )
 ATTRS = re.compile(r"@\[[^\]]*\b(implemented_by|extern|instance|csimp)\b")
 

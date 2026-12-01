@@ -1,10 +1,10 @@
 # make -f gates/Makefile gates   (run from the repository root)
-# G0 to G2: what AGENTS.md calls "done". CI runs the same steps
+# G0 to G3: what AGENTS.md calls "done". CI runs the same steps
 # (.github/workflows/ci.yml).
 # G1 needs APPROVED_SPEC_REF, the last human-approved spec tag
 # (CI uses the tag spec-approved). G5 replays the proofs.
-.PHONY: gates g0 g1 g2 g5
-gates: g0 g1 g2 g5
+.PHONY: gates g0 g1 g2 g3 g5
+gates: g0 g1 g2 g3 g5
 
 g0:
 	cd store && cargo build --all-targets && cargo test --lib
@@ -20,3 +20,6 @@ g5: g1
 g2: g0
 	cd store && MODEL=../.lake/build/bin/store-model cargo test --test diff_model
 	python3 gates/diff_gate.py .lake/build/bin/sort-model engine/target/release/agent_sort
+
+g3: g0
+	sh gates/g3_sort.sh engine/target/release/agent_sort

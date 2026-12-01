@@ -44,11 +44,25 @@ jobs:
             echo "the gate missed the tidy sort"; exit 1
           fi
 
+      - name: G3 sort certificate accepts an honest sort
+        run: sh gates/g3_sort.sh .lake/build/bin/sort-model
+
+      - name: G3 sort certificate must reject the tidy sort
+        run: |
+          if sh gates/g3_sort.sh engine/target/release/agent_sort; then
+            echo "the checker accepted the tidy sort"; exit 1
+          fi
+
       - name: Chapter 9 FFI (Rust called from C)
         run: |
           cd ffi && cargo build
           cc c/main.c target/debug/libstore_ffi.a -lpthread -ldl -lm -o main
           test "$(./main)" = "af63dc4c8601ec8c"
+
+      - name: Chapter 9 FFI (Rust called from Lean, one binary)
+        run: |
+          cd ffi/lean && lake build
+          test "$(./.lake/build/bin/fnv-ffi)" = "af63dc4c8601ec8c"
 
   kani:
     runs-on: ubuntu-latest
