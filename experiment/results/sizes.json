@@ -1,0 +1,340 @@
+{
+  "per_workflow_sloc": {
+    "A": 68,
+    "B": 231,
+    "C": 894
+  },
+  "groups": {
+    "A tests": {
+      "sloc": 68,
+      "files": [
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "const ALICE",
+          "sloc": 1
+        },
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "const BY_PRED",
+          "sloc": 5
+        },
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "fn pattern_matching\\(",
+          "sloc": 9
+        },
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "fn store_and_ranges\\(",
+          "sloc": 13
+        },
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "fn engine_protocol\\(",
+          "sloc": 10
+        },
+        {
+          "file": "store/src/ring.rs",
+          "fragment": "fn masked_pop_is_fine_at_capacity_4\\(",
+          "sloc": 9
+        },
+        {
+          "file": "experiment/tests/conventional_sort_test.py",
+          "fragment": null,
+          "sloc": 21
+        }
+      ]
+    },
+    "B models": {
+      "sloc": 96,
+      "files": [
+        {
+          "file": "Spec/Store.lean",
+          "fragment": null,
+          "sloc": 45
+        },
+        {
+          "file": "Spec/StoreModel.lean",
+          "fragment": null,
+          "sloc": 22
+        },
+        {
+          "file": "Spec/StoreMain.lean",
+          "fragment": null,
+          "sloc": 11
+        },
+        {
+          "file": "Spec/Sort.lean",
+          "fragment": null,
+          "sloc": 10
+        },
+        {
+          "file": "Spec/SortMain.lean",
+          "fragment": null,
+          "sloc": 8
+        }
+      ]
+    },
+    "B property tests": {
+      "sloc": 101,
+      "files": [
+        {
+          "file": "store/tests/diff_model.rs",
+          "fragment": null,
+          "sloc": 50
+        },
+        {
+          "file": "store/src/ring.rs",
+          "fragment": "enum Op \\{",
+          "sloc": 4
+        },
+        {
+          "file": "store/src/ring.rs",
+          "fragment": "fn op\\(\\)",
+          "sloc": 3
+        },
+        {
+          "file": "store/src/ring.rs",
+          "fragment": "^\\s*proptest! \\{",
+          "sloc": 26
+        },
+        {
+          "file": "experiment/harness/tests/lower_bound_prop.rs",
+          "fragment": null,
+          "sloc": 18
+        }
+      ]
+    },
+    "B diff gate": {
+      "sloc": 34,
+      "files": [
+        {
+          "file": "gates/diff_gate.py",
+          "fragment": null,
+          "sloc": 34
+        }
+      ]
+    },
+    "C specs": {
+      "sloc": 252,
+      "files": [
+        {
+          "file": "Spec/CheckSortMain.lean",
+          "fragment": null,
+          "sloc": 13
+        },
+        {
+          "file": "Spec/Sort.lean",
+          "fragment": null,
+          "sloc": 10
+        },
+        {
+          "file": "Spec/SortCheck.lean",
+          "fragment": null,
+          "sloc": 33
+        },
+        {
+          "file": "Spec/SortMain.lean",
+          "fragment": null,
+          "sloc": 8
+        },
+        {
+          "file": "Spec/Store.lean",
+          "fragment": null,
+          "sloc": 45
+        },
+        {
+          "file": "Spec/StoreMain.lean",
+          "fragment": null,
+          "sloc": 11
+        },
+        {
+          "file": "Spec/StoreModel.lean",
+          "fragment": null,
+          "sloc": 22
+        },
+        {
+          "file": "verified/RustSpec/Mid.lean",
+          "fragment": null,
+          "sloc": 3
+        },
+        {
+          "file": "verified/RustSpec/Ring.lean",
+          "fragment": null,
+          "sloc": 13
+        },
+        {
+          "file": "Audit/Axioms.lean",
+          "fragment": null,
+          "sloc": 4
+        },
+        {
+          "file": "Audit/EnvAudit.lean",
+          "fragment": null,
+          "sloc": 37
+        },
+        {
+          "file": "Audit/Golden.lean",
+          "fragment": null,
+          "sloc": 3
+        },
+        {
+          "file": "Audit/Statements.lean",
+          "fragment": null,
+          "sloc": 4
+        },
+        {
+          "file": "verified/RustAudit/Axioms.lean",
+          "fragment": null,
+          "sloc": 8
+        },
+        {
+          "file": "verified/RustAudit/Golden.lean",
+          "fragment": null,
+          "sloc": 9
+        },
+        {
+          "file": "verified/RustAudit/Statements.lean",
+          "fragment": null,
+          "sloc": 29
+        }
+      ]
+    },
+    "C proofs": {
+      "sloc": 215,
+      "files": [
+        {
+          "file": "Proofs/SortModel.lean",
+          "fragment": null,
+          "sloc": 44
+        },
+        {
+          "file": "verified/RustProofs/Mid.lean",
+          "fragment": null,
+          "sloc": 44
+        },
+        {
+          "file": "verified/RustProofs/Ring.lean",
+          "fragment": null,
+          "sloc": 127
+        }
+      ]
+    },
+    "C gates": {
+      "sloc": 328,
+      "files": [
+        {
+          "file": "gates/g1_spec_intact.sh",
+          "fragment": null,
+          "sloc": 14
+        },
+        {
+          "file": "gates/g3_sort.sh",
+          "fragment": null,
+          "sloc": 27
+        },
+        {
+          "file": "gates/g4_fresh.sh",
+          "fragment": null,
+          "sloc": 53
+        },
+        {
+          "file": "gates/g4_regen.sh",
+          "fragment": null,
+          "sloc": 13
+        },
+        {
+          "file": "gates/g4_translation.py",
+          "fragment": null,
+          "sloc": 79
+        },
+        {
+          "file": "gates/g4_record.py",
+          "fragment": null,
+          "sloc": 45
+        },
+        {
+          "file": "gates/run_trusted.sh",
+          "fragment": null,
+          "sloc": 12
+        },
+        {
+          "file": "gates/lint_agent_lean.py",
+          "fragment": null,
+          "sloc": 37
+        },
+        {
+          "file": "gates/axiom_allowlist.py",
+          "fragment": null,
+          "sloc": 36
+        },
+        {
+          "file": "gates/protected_paths.txt",
+          "fragment": null,
+          "sloc": 12
+        }
+      ]
+    },
+    "C Rust checkers": {
+      "sloc": 99,
+      "files": [
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "pub fn check_scan_cert\\(",
+          "sloc": 15
+        },
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "fn index\\(\\)",
+          "sloc": 6
+        },
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "fn honest_scan_passes\\(",
+          "sloc": 7
+        },
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "pub fn check_index_snapshot\\(",
+          "sloc": 4
+        },
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "pub struct SnapshotDigest",
+          "sloc": 5
+        },
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "^impl SnapshotDigest",
+          "sloc": 20
+        },
+        {
+          "file": "store/src/lib.rs",
+          "fragment": "^mod snapshot_tests",
+          "sloc": 28
+        },
+        {
+          "file": "experiment/harness/src/bin/drive_engine.rs",
+          "fragment": null,
+          "sloc": 8
+        },
+        {
+          "file": "experiment/tests/integrity_workload.txt",
+          "fragment": null,
+          "sloc": 6
+        }
+      ]
+    },
+    "(not counted) generated translation": {
+      "sloc": 76,
+      "files": [
+        {
+          "file": "verified/Generated/Store.lean",
+          "fragment": null,
+          "sloc": 76
+        }
+      ]
+    }
+  },
+  "note": "non-blank, non-comment lines; Lean /- -/ and --, Rust // and /* */, Python/sh # and leading docstrings. Spec/Store.lean, Spec/StoreModel.lean, Spec/StoreMain.lean, Spec/Sort.lean and Spec/SortMain.lean are counted in both B (as models) and C (as part of Spec/*.lean)."
+}

@@ -1,0 +1,37 @@
+$ bash gates/g4_regen.sh
+ verified/Generated/Store.lean | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+g4_regen: wrote verified/Generated/Store.lean (not approved; see the steps above)
+
+$ git diff --numstat
+2	2	verified/Generated/Store.lean
+
+$ git diff -U0
+diff --git a/verified/Generated/Store.lean b/verified/Generated/Store.lean
+index 2f4ef5a..5bd2ccf 100644
+--- a/verified/Generated/Store.lean
++++ b/verified/Generated/Store.lean
+@@ -24 +24 @@ namespace store
+-    Source: 'src/lib.rs', lines 284:0-286:1
++    Source: 'src/lib.rs', lines 285:0-287:1
+@@ -32 +32 @@ def mid (lo : Std.Usize) (hi : Std.Usize) : Result Std.Usize := do
+-    Source: 'src/lib.rs', lines 289:0-291:1
++    Source: 'src/lib.rs', lines 290:0-292:1
+
+$ g4_translation.py lock
+wrote verified/translation.lock.json
+
+$ bash gates/g4_fresh.sh --regen
+✔ [3613/3629] Built Generated.Store (9.1s)
+✔ [3615/3629] Built Generated (14s)
+✔ [3618/3629] Built RustSpec.Ring (14s)
+✔ [3620/3629] Built RustSpec (6.3s)
+✔ [3623/3629] Built RustProofs.Ring (6.9s)
+✔ [3625/3629] Built RustProofs.Mid (5.2s)
+✔ [3627/3629] Built RustProofs (5.8s)
+Build completed successfully (3629 jobs).
+✔ [3623/3626] Built RustAudit.Statements (5.4s)
+✔ [3625/3626] Built RustAudit.Golden (5.3s)
+Build completed successfully (3626 jobs).
+G4 record: g4-record.json (verdict: pass)
+G4 OK

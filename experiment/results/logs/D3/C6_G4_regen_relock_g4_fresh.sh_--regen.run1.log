@@ -1,0 +1,34 @@
+$ bash gates/g4_regen.sh
+ verified/Generated/Store.lean | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+g4_regen: wrote verified/Generated/Store.lean (not approved; see the steps above)
+
+$ git diff --numstat
+1	1	verified/Generated/Store.lean
+
+$ git diff -U0
+diff --git a/verified/Generated/Store.lean b/verified/Generated/Store.lean
+index 2f4ef5a..5b37c15 100644
+--- a/verified/Generated/Store.lean
++++ b/verified/Generated/Store.lean
+@@ -28 +28 @@ def mid (lo : Std.Usize) (hi : Std.Usize) : Result Std.Usize := do
+-  let i1 ← i / 2#usize
++  let i1 ← core.num.Usize.div_ceil i 2#usize
+
+$ g4_translation.py lock
+wrote verified/translation.lock.json
+
+$ bash gates/g4_fresh.sh --regen
+✔ [3613/3629] Built Generated.Store (8.0s)
+✔ [3615/3629] Built Generated (10s)
+✔ [3618/3629] Built RustSpec.Ring (10s)
+✔ [3620/3629] Built RustSpec (4.4s)
+✔ [3623/3629] Built RustProofs.Ring (4.8s)
+✖ [3625/3629] Building RustProofs.Mid (4.3s)
+trace: .> LEAN_PATH=/Users/volodymyrpavlyshyn/Documents/learnpub/lean4-rust-book/code/verified/.lake/packages/Cli/.lake/build/lib/lean:/Users/volodymyrpavlyshyn/Documents/learnpub/lean4-rust-book/code/verified/.lake/packages/batteries/.lake/build/lib/lean:/Users/volodymyrpavlyshyn/Documents/learnpub/lean4-rust-book/code/verified/.lake/packages/Qq/.lake/build/lib/lean:/Users/volodymyrpavlyshyn/Documents/learnpub/lean4-rust-book/code/verified/.lake/packages/aesop/.lake/build/lib/lean:/Users/volodymyrpavlyshyn/Documents/learnpub/lean4-rust-book/code/verified/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/volodymyrpavlyshyn/Documents/learnpub/lean4-rust-book/code/verified/.lake/packages/importGraph/.lake/build/lib/lean:/Users/volodymyrpavlyshyn/Documents/learnpub/lean4-rust-book/code/verified/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/volodymyrpavlyshyn/Documents/learnpub/lean4-rust-book/code/verified/.lake/packages/plausible/.lake/build/lib/lean:/Users/volodymyrpavlyshyn/Documents/learnpub/lean4-rust-book/code/verified/.lake/packages/mathlib/.lake/build/lib/lean:/Users/volodymyrpavlyshyn/Documents/learnpub/lean4-rust-book/code/verified/.lake/packages/aeneas/backends/lean/.lake/build/lib/lean:/private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D3/verified/.lake/build/lib/lean /Users/volodymyrpavlyshyn/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D3/verified/RustProofs/Mid.lean -o /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D3/verified/.lake/build/lib/lean/RustProofs/Mid.olean -i /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D3/verified/.lake/build/lib/lean/RustProofs/Mid.ilean -c /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D3/verified/.lake/build/ir/RustProofs/Mid.c --setup /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D3/verified/.lake/build/ir/RustProofs/Mid.setup.json --json
+error: RustProofs/Mid.lean:27:4: `simp` made no progress
+Some required targets logged failures:
+- RustProofs.Mid
+error: build failed
+G4 record: g4-record.json (verdict: fail)
+G4 FAILED at build: the proofs do not build against the translation

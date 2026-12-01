@@ -1,0 +1,4 @@
+run_trusted: g1_spec_intact.sh from approved-base (b028a42)
+Build completed successfully (21 jobs).
+envaudit: OK, no forbidden declarations in agent-owned modules
+G1 OK

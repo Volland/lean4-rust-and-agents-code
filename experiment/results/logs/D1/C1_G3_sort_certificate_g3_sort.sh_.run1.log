@@ -1,0 +1,4 @@
+G3 binary: .lake/build/bin/check-sort sha256=b5c58dafec9abf2134050eae1714fe8b4391603c67250ef172b1eeda34adcf3d
+G3 binary: engine/target/release/agent_sort sha256=fcf5119a82ef526356cf87453888d9b2f0bdb03ffee794dc3139e59c8eac62a9
+G3: sort certificate rejected
+G3 rejected: input [5 0 0 2], engine said [0 2 5]

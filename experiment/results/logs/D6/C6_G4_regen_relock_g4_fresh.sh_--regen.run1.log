@@ -1,0 +1,15 @@
+$ bash gates/g4_regen.sh
+g4_regen: wrote verified/Generated/Store.lean (not approved; see the steps above)
+
+$ git diff --numstat
+
+$ git diff -U0
+
+$ g4_translation.py lock
+wrote verified/translation.lock.json
+
+$ bash gates/g4_fresh.sh --regen
+Build completed successfully (3629 jobs).
+Build completed successfully (3626 jobs).
+G4 record: g4-record.json (verdict: pass)
+G4 OK

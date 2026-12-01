@@ -1,0 +1,5 @@
+ok sort[3, 1, 2] == [1, 2, 3]
+ok sort[] == []
+ok sort[5] == [5]
+ok sort[9, 7, 8, 1] == [1, 7, 8, 9]
+conventional sort test: 4 examples passed

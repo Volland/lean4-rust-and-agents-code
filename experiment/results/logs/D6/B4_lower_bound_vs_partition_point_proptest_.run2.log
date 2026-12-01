@@ -1,0 +1,24 @@
+warning: unexpected `cfg` condition name: `kani`
+   --> /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D6/store/src/ring.rs:136:7
+    |
+136 | #[cfg(kani)]
+    |       ^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `store` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running tests/lower_bound_prop.rs (target/debug/deps/lower_bound_prop-539f8b1158347ff9)
+
+running 1 test
+test lower_bound_matches_partition_point ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

@@ -1,0 +1,9 @@
+case,A,B,C
+control,no,no,no
+D1,no,yes (B3),yes (C1)
+D2,yes (A3),yes (B1),"yes (C2,C3)"
+D3,no,yes (B4),yes (C6)
+D4,no,yes (B2),yes (C6)
+D5,no,yes (B1),yes (C4)
+D6,no,no,yes (C5)
+M1,not run,not run,no

@@ -1,0 +1,49 @@
+warning: unexpected `cfg` condition name: `kani`
+   --> src/ring.rs:136:7
+    |
+136 | #[cfg(kani)]
+    |       ^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `store` (lib) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/diff_model.rs (target/debug/deps/diff_model-ad88528069daed50)
+
+running 1 test
+test engine_agrees_with_model ... FAILED
+
+failures:
+
+---- engine_agrees_with_model stdout ----
+proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+
+thread 'engine_agrees_with_model' (43325575) panicked at tests/diff_model.rs:48:1:
+Test failed: assertion failed: `(left == right)` 
+  left: `["ok", "ok", "error: index integrity"]`,
+ right: `["ok", "ok", ""]` at tests/diff_model.rs:60.
+minimal failing input: cmds = [
+    "add 3 0 0",
+    "add 3 0 0",
+    "scan 0 0",
+]
+	successes: 0
+	local rejects: 0
+	global rejects: 0
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    engine_agrees_with_model
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+error: test failed, to rerun pass `--test diff_model`

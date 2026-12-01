@@ -1,0 +1,39 @@
+warning: unexpected `cfg` condition name: `kani`
+   --> src/ring.rs:136:7
+    |
+136 | #[cfg(kani)]
+    |       ^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `store` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running unittests src/lib.rs (target/debug/deps/store-de8a8e9a3545107a)
+
+running 1 test
+test ch1_ch3_tests::engine_protocol ... FAILED
+
+failures:
+
+---- ch1_ch3_tests::engine_protocol stdout ----
+
+thread 'ch1_ch3_tests::engine_protocol' (43142337) panicked at src/lib.rs:399:9:
+assertion `left == right` failed
+  left: "1:7:2"
+ right: "1:7:2 5:7:1"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ch1_ch3_tests::engine_protocol
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`

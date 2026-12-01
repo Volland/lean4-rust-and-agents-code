@@ -1,0 +1,13 @@
+# Experiment harness. Copied into each temporary repo copy at
+# experiment/harness/, so `../../store` is the COPY's store crate.
+[package]
+name = "experiment-harness"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+store = { path = "../../store" }
+
+[dev-dependencies]
+proptest = "1"

@@ -1,0 +1,6 @@
+add 3 0 0
+add 3 0 1
+add 1 0 0
+add 5 2 2
+scan 0 9
+scan 3 3

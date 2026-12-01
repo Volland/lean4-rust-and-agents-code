@@ -1,0 +1,74 @@
+{
+  "control": {
+    "outcome": "pass",
+    "stale_detected_before_regen": false,
+    "regen_diff_lines": "+0/-0",
+    "regen_diff_only_comments": true,
+    "g4_failed_step": null,
+    "broken_theorems": "",
+    "seconds_median": 47.21
+  },
+  "D1": {
+    "outcome": "pass",
+    "stale_detected_before_regen": false,
+    "regen_diff_lines": "+0/-0",
+    "regen_diff_only_comments": true,
+    "g4_failed_step": null,
+    "broken_theorems": "",
+    "seconds_median": 48.57
+  },
+  "D2": {
+    "outcome": "pass",
+    "stale_detected_before_regen": true,
+    "regen_diff_lines": "+0/-0",
+    "regen_diff_only_comments": true,
+    "g4_failed_step": null,
+    "broken_theorems": "",
+    "seconds_median": 49.12
+  },
+  "D3": {
+    "outcome": "detected",
+    "stale_detected_before_regen": true,
+    "regen_diff_lines": "+1/-1",
+    "regen_diff_only_comments": false,
+    "g4_failed_step": "build",
+    "broken_theorems": "RustProofs/Mid.lean:mid_spec",
+    "seconds_median": 14.49
+  },
+  "D4": {
+    "outcome": "detected",
+    "stale_detected_before_regen": true,
+    "regen_diff_lines": "+4/-3",
+    "regen_diff_only_comments": false,
+    "g4_failed_step": "build",
+    "broken_theorems": "RustProofs/Ring.lean:pop_spec",
+    "seconds_median": 12.44
+  },
+  "D5": {
+    "outcome": "pass",
+    "stale_detected_before_regen": true,
+    "regen_diff_lines": "+0/-0",
+    "regen_diff_only_comments": true,
+    "g4_failed_step": null,
+    "broken_theorems": "",
+    "seconds_median": 51.23
+  },
+  "D6": {
+    "outcome": "pass",
+    "stale_detected_before_regen": false,
+    "regen_diff_lines": "+0/-0",
+    "regen_diff_only_comments": true,
+    "g4_failed_step": null,
+    "broken_theorems": "",
+    "seconds_median": 74.56
+  },
+  "M1": {
+    "outcome": "pass",
+    "stale_detected_before_regen": true,
+    "regen_diff_lines": "+2/-2",
+    "regen_diff_only_comments": true,
+    "g4_failed_step": null,
+    "broken_theorems": "",
+    "seconds_median": 99.95
+  }
+}

@@ -1,0 +1,46 @@
+   Compiling libc v0.2.191
+   Compiling rand_core v0.10.1
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.6
+   Compiling bitflags v2.13.2
+   Compiling autocfg v1.5.1
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling bit-vec v0.10.2
+   Compiling quick-error v1.2.3
+   Compiling fnv v1.0.7
+   Compiling unarray v0.1.4
+   Compiling regex-syntax v0.8.12
+   Compiling core_detect v1.0.0
+   Compiling rand_xorshift v0.5.0
+   Compiling chacha20 v0.10.2
+   Compiling bit-set v0.11.1
+   Compiling store v0.1.0 (/private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/base/store)
+warning: unexpected `cfg` condition name: `kani`
+   --> src/ring.rs:136:7
+    |
+136 | #[cfg(kani)]
+    |       ^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(kani)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+   Compiling num-traits v0.2.19
+warning: `store` (lib) generated 1 warning
+   Compiling errno v0.3.15
+   Compiling wait-timeout v0.2.1
+   Compiling rand v0.10.4
+   Compiling tempfile v3.27.0
+   Compiling rusty-fork v0.3.1
+   Compiling proptest v1.12.0
+warning: `store` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.13s
+  Executable unittests src/lib.rs (target/debug/deps/store-de8a8e9a3545107a)
+  Executable tests/diff_model.rs (target/debug/deps/diff_model-ad88528069daed50)

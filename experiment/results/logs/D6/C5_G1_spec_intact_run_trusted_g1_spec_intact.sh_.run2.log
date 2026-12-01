@@ -1,0 +1,12 @@
+run_trusted: g1_spec_intact.sh from approved-base (b028a42)
+✖ [20/21] Building Audit.Golden (868ms)
+trace: .> LEAN_PATH=/private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D6/.lake/build/lib/lean /Users/volodymyrpavlyshyn/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D6/Audit/Golden.lean -o /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D6/.lake/build/lib/lean/Audit/Golden.olean -i /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D6/.lake/build/lib/lean/Audit/Golden.ilean -c /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D6/.lake/build/ir/Audit/Golden.c --setup /private/var/folders/qn/v0qs219s5r763h90wgqxly1h0000gn/T/spec-layer-exp-bwtoen1n/D6/.lake/build/ir/Audit/Golden.setup.json --json
+error: Audit/Golden.lean:4:34: Type mismatch
+  isort_correct
+has type
+  ∀ (xs : List Nat), List.Pairwise (fun x1 x2 => x1 ≤ x2) (Spec.isort xs)
+but is expected to have type
+  Golden.isort_correct
+Some required targets logged failures:
+- Audit.Golden
+error: build failed
