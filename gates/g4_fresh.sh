@@ -79,7 +79,10 @@ python3 "$here/axiom_allowlist.py" ../g4-axioms.txt RustAudit/Axioms.lean || { c
 step axioms ok
 # Mathlib-sized terms need a deeper stack than the default 8 MB.
 ulimit -s 65520 2>/dev/null || true
-lake env leanchecker RustProofs.Ring RustProofs.Mid || { cd ..; fail replay "leanchecker rejected the proof modules"; }
+rc=0; lake env leanchecker RustProofs.Ring RustProofs.Mid || rc=$?
+# rc > 128 is a signal (139 = segfault, often the stack limit; 137 = killed,
+# often memory). Either way it is a failure, never a pass.
+[ "$rc" -eq 0 ] || { cd ..; fail replay "leanchecker exited with status $rc"; }
 step replay ok
 cd ..
 
