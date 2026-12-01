@@ -1,0 +1,30 @@
+{
+  "comment": "G4 translation lock. Ties the Rust sources Charon reads, the pinned tools, and the generated Lean the proofs are about. Updated only by `gates/g4_translation.py lock` when a human approves a regenerated translation.",
+  "rust_sources": {
+    "store/Cargo.toml": "d19613b5833d509f510ca1c892823b451d2f4a6548cb408de7e7b51e38193fa0",
+    "store/Cargo.lock": "19b60802cd3d021c2bf1d20fe88a3dfd46fb61a2f8bb803a1e9c6705d6083e7b",
+    "store/src/lib.rs": "70b92116055a0b289db496b7915e6bba9d702bb317246ee0a69c49a1f90ffb38",
+    "store/src/ring.rs": "36cb1cee5f546db5f7fb3253e450a4a235dc8c54eed246445def24e03ddf3d43"
+  },
+  "start_from": [
+    "crate::ring",
+    "crate::mid",
+    "crate::mid_agent"
+  ],
+  "charon": {
+    "repo": "https://github.com/AeneasVerif/charon.git",
+    "commit": "d8d7ce8db0d39b017f79d139ecf838134e22c14e",
+    "version": "0.1.329 (d8d7ce8db0d39b017f79d139ecf838134e22c14e)",
+    "rust_toolchain": "nightly-2026-11-25"
+  },
+  "aeneas": {
+    "repo": "https://github.com/AeneasVerif/aeneas.git",
+    "commit": "b434e6e83413c88a359dd15a2068885ccc4744c2",
+    "ocaml": "5.3.0"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "generated": {
+    "path": "verified/Generated/Store.lean",
+    "sha256": "81d0b2676053ba6157fafbb8943b5e1f0d94dfc938fb7c429d8504b22b7b177d"
+  }
+}

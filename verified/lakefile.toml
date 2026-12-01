@@ -1,0 +1,26 @@
+# verified/: the G4 package (Chapter 12). Proofs about the *translated* Rust.
+# Generated/   Charon + Aeneas output for store/src/{lib,ring}.rs. Never edited by
+#              hand; G4 regenerates it and fails if it differs (translation.lock.json).
+# RustSpec/    human-owned: the contracts (invariants, abstraction functions, Nat models).
+# RustProofs/  agent-owned: proofs about Generated against RustSpec.
+# RustAudit/   human-owned: golden statements and the axiom report for G4.
+name = "verified"
+defaultTargets = ["Generated", "RustSpec", "RustProofs"]
+
+[[require]]
+name = "aeneas"
+git = "https://github.com/AeneasVerif/aeneas.git"
+rev = "b434e6e83413c88a359dd15a2068885ccc4744c2"
+subDir = "backends/lean"
+
+[[lean_lib]]
+name = "Generated"
+
+[[lean_lib]]
+name = "RustSpec"
+
+[[lean_lib]]
+name = "RustProofs"
+
+[[lean_lib]]
+name = "RustAudit"

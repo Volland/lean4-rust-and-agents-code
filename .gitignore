@@ -6,3 +6,6 @@ axioms.txt
 ffi/main
 nanoda.log
 proofs.export
+g4-record.json
+g4-axioms.txt
+adversarial-results.tsv
